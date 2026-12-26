@@ -1,17 +1,17 @@
 // 최종 확인한 URL만 입력하세요. video/highlight는 MP4 또는 WebM 파일 경로입니다.
 // 사용자 확인 전인 값(추천안). 바꾸려면 아래 세 줄만 고친다.
 const cbGenre = "2D 채굴 액션 · 반복 성장형"; // 장르 표기
-const cbArtAI = "Codex"; // 그림을 만든 AI
+const cbArtAI = "ChatGPT · Codex"; // 그림을 만든 AI
 const cbDays = "7일"; // 제작 기간
 const portfolio = {
-  name: "Cho Hyunwuk", profile: { photo: "profile-photo.png", education: "한세대학교 사회복지학과 학사", favoriteGenre: "서브컬처 수집형 모바일", tools: [{ name: "Unity", icon: "tool-unity.svg" }, { name: "ChatGPT", icon: "tool-chatgpt.svg" }, { name: "Claude Code", icon: "tool-claude.svg" }, { name: "Codex", symbol: ">_" }, { name: "GitHub", icon: "tool-github.svg" }, { name: "Blender", icon: "tool-blender.svg" }, { name: "OpenGameArt.org", symbol: "♪" }], extra: "국가장학금 2유형 수혜 (2017, 2019)" }, intro: "게임의 재미를\n구조와 수치로 풀어냅니다.", // 사용자가 쓴 소개 문장
+  name: "Cho Hyunwuk", profile: { photo: "profile-photo.png", education: "한세대학교 사회복지학과 학사", favoriteGenre: "서브컬처 수집형 모바일", tools: [{ name: "Unity", icon: "tool-unity.svg" }, { name: "ChatGPT", icon: "tool-chatgpt.svg" }, { name: "Claude Code", icon: "tool-claude.svg" }, { name: "Codex", symbol: ">_" }, { name: "Orca", symbol: "◎" }, { name: "GitHub", icon: "tool-github.svg" }, { name: "Blender", icon: "tool-blender.svg" }, { name: "OpenGameArt.org", symbol: "♪" }], extra: "국가장학금 2유형 수혜 (2017, 2019)" }, intro: "게임의 재미를\n구조와 수치로 풀어냅니다.", // 사용자가 쓴 소개 문장
   poster: "", video: "", videoPage: "", highlight: "",
   game: { url: "", allowed: false, verifiedWithoutLogin: false },
   // 직접 만든 게임: playUrl에 공개 주소(https)를 넣으면 '플레이하기' 버튼이 생깁니다.
   madeGame: { playUrl: "play/",
     genre: cbGenre,
     summary: "행성을 파서 모은 자원으로 차량을 키워, 중심의 핵까지 뚫고 부수는 게임입니다.",
-    info: ["Unity 6", "C#", "웹과 Windows", "한국어/영어", "제작 " + cbDays + "(2026-12-20 ~ 12-26)"],
+    info: ["Unity 6", "C#", "웹과 Windows", "한국어/영어", "제작 " + cbDays + "(2026-12-20 ~ 12-26)", "도구: Claude Code · Codex · ChatGPT · Orca · GitHub"],
     method: "기획과 판단은 직접 하고, 구현 · 그림 · 검수는 서로 다른 AI에 나눠 맡겼습니다.",
     loop: ["출격", "채굴", "레벨 업 카드", "핵 파괴 또는 탈출", "결과", "강화"],
     loopText: "땅을 파면 자원과 경험치가 쌓이고, 레벨이 오를 때마다 카드 석 장 중 하나를 고릅니다. 핵을 부수면 행성이 터지며 보상을 받고, 차량 체력이 바닥나면 탈출합니다. 모은 자원으로 차량을 강화해 다시 출격합니다.",
@@ -21,7 +21,7 @@ const portfolio = {
       { title: "구현", who: "Claude Code", text: "Unity(C#) 구현과 웹 · Windows 빌드, 회차별 개발 일지 작성을 맡겼습니다. 일이 겹치지 않을 때는 작업자를 둘로 나눠 서로 다른 파일을 동시에 고치게 했습니다." },
       { title: "그림", who: cbArtAI + " (그림 생성)", text: "차량, 행성, 부품, 자원 등 46장을 맡겼습니다. 크기와 투명 배경, 파일 이름을 글로 정해 주고, 화풍 시안을 먼저 받아 고른 뒤 나머지를 만들게 했습니다." },
       { title: "독립 검수", who: "Codex (읽기 전용)", text: "만든 AI와 검수하는 AI를 다르게 두었습니다. 검수자는 코드를 읽기만 하고 실제 문제만 심각한 순서로 보고하며, 고친 뒤에는 같은 검수자가 다시 봅니다." },
-      { title: "진행 관리", who: "Claude (총괄)", text: "일을 나누고 결과를 합치는 총괄을 따로 두었습니다. 내가 정해야 할 것은 작업보드의 표에 추천과 선택지를 붙여 모으게 하고, 번호로 답했습니다." }
+      { title: "진행 관리", who: "Claude (총괄) · Orca", text: "일을 나누고 결과를 합치는 총괄을 따로 두었습니다. 내가 정해야 할 것은 작업보드의 표에 추천과 선택지를 붙여 모으게 하고, 번호로 답했습니다." }
     ],
     stats: [cbDays, "피드백 25회차", "커밋 96개", "그림 46장"],
     rules: ["만든 AI와 검수하는 AI를 다르게 둔다.", "두 작업자가 같은 파일을 고치지 않는다.", "정해지지 않은 것은 지어내지 않고 \"미정\"으로 적어 묻는다.", "보고는 결과 / 증거 / 직접 확인하지 못한 것으로 쓴다."],
