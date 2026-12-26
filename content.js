@@ -54,31 +54,46 @@ const portfolio = {
   // slides의 첫 항목은 표지, 이후는 목차별 대표 이미지, pdf는 최종 PDF 경로입니다.
   documents: [
     {
+      title: "승리의 여신: 니케", type: "추가 효과 변경 시스템 역기획",
+      summary: "오버로드 장비의 효과 변경, 수치 재설정, 효과 잠금의 규칙과 흐름을 정리했습니다.",
+      pdf: "nikke-overload.pdf", featuredSlides: [0, 2, 5],
+      slides: [
+        { title: "표지", cover: true, image: "nikke-p01.jpg" },
+        { title: "개요", image: "nikke-p03.jpg" },
+        { title: "규칙 ① 오버로드 장비와 효과", image: "nikke-p04.jpg" },
+        { title: "흐름 · 효과 변경", image: "nikke-p08.jpg" },
+        { title: "데이터 테이블 ① 테이블 관계", image: "nikke-p14.jpg" },
+        { title: "데이터 테이블 ② RandomOptionTable 정의", image: "nikke-p15.jpg" },
+        { title: "UI ① 효과 변경", image: "nikke-p17.jpg" },
+        { title: "UI ⑥ 예외 처리", image: "nikke-p22.jpg" }
+      ]
+    },
+    {
       title: "몬길: STAR DIVE", logo: "mongil-logo.png", logoCrop: "mongil", type: "업적 시스템 역기획",
       summary: "업적의 상태와 누적 진행값을 설계했습니다.",
-      pdf: "mongil-achievements.pdf", featuredSlides: [0, 2, 5],
+      pdf: "mongil-achievements-v2.pdf", featuredSlides: [0, 2, 5],
       slides: [
-        { title: "표지", cover: true, image: "mongil-page-1.png" },
-        { title: "개요", image: "mongil-page-3.png", description: "기획 의도 및 기대 효과" },
-        { title: "규칙 · 업적 보상 수령 흐름", image: "mongil-page-7.png", description: "입력 시 보상 수령 조건과 처리 순서를 흐름도로 정리" },
-        { title: "데이터 테이블 · 테이블 관계", image: "mongil-page-9.png", description: "각 테이블의 연결 관계를 도식화" },
-        { title: "데이터 테이블 · 테이블 정의", image: "mongil-page-10.png", description: "테이블 필드 및 필드별 저장값 정의" },
-        { title: "UI · 업적 메인 화면", image: "mongil-page-14.png", description: "업적 UI의 구성 요소와 항목별 정보 정의" },
-        { title: "UI · 연출", image: "mongil-page-21.png", description: "보상 팝업, 화면 전환, 달성 알림의 순서 및 시간 정리" }
+        { title: "표지", cover: true, image: "mongil-v2-p01.jpg" },
+        { title: "개요", image: "mongil-v2-p03.jpg", description: "기획 의도 및 기대 효과" },
+        { title: "규칙 · 업적 보상 수령 흐름", image: "mongil-v2-p07.jpg", description: "입력 시 보상 수령 조건과 처리 순서를 흐름도로 정리" },
+        { title: "데이터 테이블 · 테이블 관계", image: "mongil-v2-p09.jpg", description: "각 테이블의 연결 관계를 도식화" },
+        { title: "데이터 테이블 · 테이블 정의", image: "mongil-v2-p10.jpg", description: "테이블 필드 및 필드별 저장값 정의" },
+        { title: "UI · 업적 메인 화면", image: "mongil-v2-p14.jpg", description: "업적 UI의 구성 요소와 항목별 정보 정의" },
+        { title: "UI · 연출", image: "mongil-v2-p21.jpg", description: "보상 팝업, 화면 전환, 달성 알림의 순서 및 시간 정리" }
       ]
     },
     {
       title: "림버스 컴퍼니", logo: "limbus-logo-clean.png", logoCrop: "limbus", type: "도감 시스템 창작",
       summary: "세계관 내 등장 적을 총 정리\n전작과의 연계 강화 및 관심 유도",
-      pdf: "limbus-lcb-report.pdf", featuredSlides: [0, 3, 5],
+      pdf: "limbus-lcb-report-v2.pdf", featuredSlides: [0, 3, 5],
       slides: [
-        { title: "표지", cover: true, image: "limbus-page-1.png" },
-        { title: "기획 의도", image: "limbus-page-3.png", description: "전투 중 관찰한 몬스터 정보를 도감으로 수집·열람하는 구조 제안" },
-        { title: "레퍼런스", image: "limbus-page-4.png", description: "몬스터 정보의 수집과 열람 방식에 대한 사례 비교" },
-        { title: "시스템 정책", image: "limbus-page-7.png", description: "관찰 단계별 정보 공개 조건과 도감 표시 기준 정의" },
-        { title: "시스템 흐름도", image: "limbus-page-8.png", description: "도감 화면 진입과 열람 과정의 상태 분기 정리" },
-        { title: "데이터 테이블", image: "limbus-page-12.png", description: "몬스터 도감에 필요한 데이터 테이블의 연결 관계 도식화" },
-        { title: "UI 컴포넌트 설명", image: "limbus-page-20.png", description: "몬스터 상세 화면의 스테이터스·내성·스킬 요약 표시 기준 정의" }
+        { title: "표지", cover: true, image: "limbus-v2-p01.jpg" },
+        { title: "기획 의도", image: "limbus-v2-p03.jpg", description: "전투 중 관찰한 몬스터 정보를 도감으로 수집·열람하는 구조 제안" },
+        { title: "레퍼런스", image: "limbus-v2-p04.jpg", description: "몬스터 정보의 수집과 열람 방식에 대한 사례 비교" },
+        { title: "시스템 정책 ② 정보 공개 조건", image: "limbus-v2-p06.jpg", description: "관찰 단계별 정보 공개 조건과 도감 표시 기준 정의" },
+        { title: "시스템 흐름도 · 도감 진입과 목록 표시", image: "limbus-v2-p13.jpg", description: "도감 화면 진입과 열람 과정의 상태 분기 정리" },
+        { title: "데이터 테이블 ① 테이블 관계", image: "limbus-v2-p16.jpg", description: "몬스터 도감에 필요한 데이터 테이블의 연결 관계 도식화" },
+        { title: "UI 컴포넌트 ③ 요약", image: "limbus-v2-p22.jpg", description: "몬스터 상세 화면의 스테이터스·내성·스킬 요약 표시 기준 정의" }
       ]
     }
   ],
