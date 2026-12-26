@@ -456,3 +456,51 @@ main section>h2::after{content:"";width:40px;height:4px;margin-top:14px;border-r
 .game-ref{display:flex;gap:12px;align-items:center;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--c-line);font-size:14px;color:var(--c-sub)}
 .game-ref img{width:44px;height:44px;flex:none;border-radius:10px;aspect-ratio:1;object-fit:cover}
 .game-ref b{color:var(--c-ink);margin-right:4px}
+
+/* ===== AI 게임 제작 경험 v2: 머리, 코어 루프 띠, 맡은 일, 규칙, 시행착오 ===== */
+.game-lead{align-items:start}
+.game-lead h3{margin:0 0 4px}
+.game-genre{margin:0;font-weight:700;color:var(--c-sub);font-size:15px}
+.game-lead .game-summary{margin:14px 0 0;font-size:18px;line-height:1.55;color:var(--c-ink);font-weight:600}
+.game-info{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:16px 0 0;padding:0}
+.game-info li{padding:3px 10px;border:1px solid var(--c-line);border-radius:999px;background:#fff;font-size:13px;color:var(--c-text)}
+.game-lead .game-method{margin:16px 0 0;padding-left:12px;border-left:3px solid var(--c-accent);font-size:15px}
+.game-loop-box{margin-top:24px;padding:18px 20px;border:1px solid var(--c-line);border-radius:var(--c-card-radius);background:#fff}
+.game-loop-box .game-loop{margin:0}
+.game-loop-box .game-loop li{background:var(--c-band)}
+.game-loop-box p{margin:12px 0 0;max-width:none;font-size:15px;color:var(--c-text)}
+.game-block{margin-top:44px}
+.game-block-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 16px;font-size:22px}
+.game-block-title small{font-size:15px;font-weight:400;color:var(--c-sub)}
+.game-roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.game-role{min-width:0;padding:16px;border:1px solid var(--c-line);border-top:3px solid var(--c-line-strong);border-radius:var(--c-card-radius);background:#fff}
+.game-role.is-mine{border-top-color:var(--c-accent);background:var(--c-ink);border-color:var(--c-ink) var(--c-ink) var(--c-ink);border-top-color:var(--c-accent)}
+.game-role-who{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--c-band);font-size:12px;font-weight:700;color:var(--c-text)}
+.game-role h4{margin:10px 0 6px;font-size:17px}
+.game-role p{margin:0;font-size:14px;line-height:1.6}
+.game-role.is-mine .game-role-who{background:var(--c-accent);color:var(--c-ink)}
+.game-role.is-mine h4{color:#fff}
+.game-role.is-mine p{color:#e4e7ea}
+.game-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;list-style:none;margin:20px 0 0;padding:14px 12px;border-block:1px solid var(--c-line);font-size:18px;font-weight:700;color:var(--c-ink)}
+.game-stats li{padding:0 20px}
+.game-stats li+li{border-left:1px solid var(--c-line-strong)}
+.game-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;margin:14px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--c-sub)}
+.game-rules li::marker{color:var(--c-line-strong)}
+.game-trials{display:grid;gap:16px}
+.game-trial{padding:20px;border:1px solid var(--c-line);border-radius:var(--c-card-radius);background:#fff}
+.game-trial h4{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:18px}
+.game-trial-no{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c-ink);color:#fff;font-size:13px;line-height:1}
+.game-trial dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0}
+.game-trial dl>div{min-width:0;padding:0 16px;border-left:1px solid var(--c-line)}
+.game-trial dl>div:first-child{padding-left:0;border-left:0}
+.game-trial dt{display:inline-block;margin-bottom:6px;padding:1px 9px;border-radius:999px;background:var(--c-band);font-size:12px;font-weight:700;color:var(--c-ink)}
+.game-trial dl>div:last-child dt{background:var(--c-accent-soft)}
+.game-trial dd{margin:0;font-size:14px;line-height:1.6}
+.game-trial-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:16px}
+.game-trial-shots figure{position:relative;max-width:520px;border-radius:var(--c-radius);background:#14181F}
+.game-trial-shots figcaption{position:absolute;left:6px;top:6px;display:block;padding:1px 9px;border-radius:999px;background:#14181Fd9;color:#fff;font-size:12px;font-weight:700}
+.game-trial-shots figure:not(:first-child) figcaption,.game-trial-shots figure:only-child figcaption{background:var(--c-accent);color:var(--c-ink)}
+@media(max-width:1023px){.game-roles{grid-template-columns:repeat(3,minmax(0,1fr))}.game-role.is-mine{grid-column:span 1}}
+@media(max-width:767px){.game-roles{grid-template-columns:repeat(2,minmax(0,1fr))}.game-role.is-mine{grid-column:1/-1}.game-stats{font-size:16px}.game-stats li{padding:0 12px}.game-rules{grid-template-columns:minmax(0,1fr)}.game-trial{padding:16px}.game-trial dl{grid-template-columns:minmax(0,1fr);gap:12px}.game-trial dl>div{padding:0;border-left:0}.game-block{margin-top:36px}.game-lead .game-summary{font-size:17px}}
+@media(max-width:560px){.game-trial-shots{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.game-loop-box{padding:14px}}
+@media(max-width:420px){.game-roles{grid-template-columns:minmax(0,1fr)}}

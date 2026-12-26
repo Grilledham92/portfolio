@@ -1,15 +1,55 @@
 // 최종 확인한 URL만 입력하세요. video/highlight는 MP4 또는 WebM 파일 경로입니다.
+// 사용자 확인 전인 값(추천안). 바꾸려면 아래 세 줄만 고친다.
+const cbGenre = "2D 채굴 액션 · 반복 성장형"; // 장르 표기
+const cbArtAI = "Codex"; // 그림을 만든 AI
+const cbDays = "7일"; // 제작 기간
 const portfolio = {
   name: "Cho Hyunwuk", profile: { photo: "profile-photo.png", education: "한세대학교 사회복지학과 학사", favoriteGenre: "서브컬처 수집형 모바일", tools: [{ name: "Unity", icon: "tool-unity.svg" }, { name: "ChatGPT", icon: "tool-chatgpt.svg" }, { name: "Claude Code", icon: "tool-claude.svg" }, { name: "Codex", symbol: ">_" }, { name: "GitHub", icon: "tool-github.svg" }, { name: "Blender", icon: "tool-blender.svg" }, { name: "OpenGameArt.org", symbol: "♪" }], extra: "국가장학금 2유형 수혜 (2017, 2019)" }, intro: "게임의 재미를\n구조와 수치로 풀어냅니다.", // 사용자가 쓴 소개 문장
   poster: "", video: "", videoPage: "", highlight: "",
   game: { url: "", allowed: false, verifiedWithoutLogin: false },
   // 직접 만든 게임: playUrl에 공개 주소(https)를 넣으면 '플레이하기' 버튼이 생깁니다.
-  madeGame: { playUrl: "play/", features: [
+  madeGame: { playUrl: "play/",
+    genre: cbGenre,
+    summary: "행성을 파서 모은 자원으로 차량을 키워, 중심의 핵까지 뚫고 부수는 게임입니다.",
+    info: ["Unity 6", "C#", "웹과 Windows", "한국어/영어", "제작 " + cbDays + "(2026-12-20 ~ 12-26)"],
+    method: "기획과 판단은 직접 하고, 구현 · 그림 · 검수는 서로 다른 AI에 나눠 맡겼습니다.",
+    loop: ["출격", "채굴", "레벨 업 카드", "핵 파괴 또는 탈출", "결과", "강화"],
+    loopText: "땅을 파면 자원과 경험치가 쌓이고, 레벨이 오를 때마다 카드 석 장 중 하나를 고릅니다. 핵을 부수면 행성이 터지며 보상을 받고, 차량 체력이 바닥나면 탈출합니다. 모은 자원으로 차량을 강화해 다시 출격합니다.",
+    rolesTitle: "맡은 일", rolesSub: "내가 한 일과 AI에 맡긴 일",
+    roles: [
+      { title: "기획과 판단", who: "본인", mine: true, text: "가져올 재미와 참고작에서 고칠 점을 먼저 정했습니다. 회차마다 직접 플레이하고 피드백을 주었고, 규칙과 이름, 화면 구성은 AI가 낸 보기 가운데 골라 결정했습니다." },
+      { title: "구현", who: "Claude Code", text: "Unity(C#) 구현과 웹 · Windows 빌드, 회차별 개발 일지 작성을 맡겼습니다. 일이 겹치지 않을 때는 작업자를 둘로 나눠 서로 다른 파일을 동시에 고치게 했습니다." },
+      { title: "그림", who: cbArtAI + " (그림 생성)", text: "차량, 행성, 부품, 자원 등 46장을 맡겼습니다. 크기와 투명 배경, 파일 이름을 글로 정해 주고, 화풍 시안을 먼저 받아 고른 뒤 나머지를 만들게 했습니다." },
+      { title: "독립 검수", who: "Codex (읽기 전용)", text: "만든 AI와 검수하는 AI를 다르게 두었습니다. 검수자는 코드를 읽기만 하고 실제 문제만 심각한 순서로 보고하며, 고친 뒤에는 같은 검수자가 다시 봅니다." },
+      { title: "진행 관리", who: "Claude (총괄)", text: "일을 나누고 결과를 합치는 총괄을 따로 두었습니다. 내가 정해야 할 것은 작업보드의 표에 추천과 선택지를 붙여 모으게 하고, 번호로 답했습니다." }
+    ],
+    stats: [cbDays, "피드백 25회차", "커밋 96개", "그림 46장"],
+    rules: ["만든 AI와 검수하는 AI를 다르게 둔다.", "두 작업자가 같은 파일을 고치지 않는다.", "정해지지 않은 것은 지어내지 않고 \"미정\"으로 적어 묻는다.", "보고는 결과 / 증거 / 직접 확인하지 못한 것으로 쓴다."],
+    trialsTitle: "시행착오", trialsSub: "문제 → 푼 방법 → 전후",
+    trials: [
+      { title: "강화 화면을 세 번 고치다",
+        problem: "강화 화면이 목록이라 무엇을 올릴 수 있는지, 필요한 자원을 어디서 캐는지 알기 어려웠습니다.",
+        solution: "시안을 볼 때마다 고칠 곳을 짚었습니다: 트리 모양으로, 창은 덧대서 → 탭은 위에 두고 아래로 이어지게 → 흐린 칸 없이 전체를 보이고, 누르면 필요한 자원과 캐는 곳을 표시.",
+        result: "공격 · 방어 · 특수 탭의 한 화면에서 전체 기술이 보이고, 칸을 누르면 수치의 변화와 자원, 캐는 곳이 한 창에 나옵니다.",
+        shots: [{ image: "corebreaker/trial1-before.png", label: "전" }, { image: "corebreaker/trial1-after.png", label: "후" }, { image: "corebreaker/trial1-after-popup.png", label: "후 · 칸을 누른 창" }] },
+      { title: "검수 AI가 찾은 버그를 재현해 고치다",
+        problem: "설정 창이 떠 있어도 뒤에 깔린 칸이 눌렸습니다. 직접 플레이로는 놓친 문제입니다.",
+        solution: "구현을 맡지 않은 AI(Codex)에게 코드를 읽기만 하는 검수를 맡겼고, 지적을 웹 빌드에서 재현한 뒤 고치게 했습니다.",
+        result: "덧댄 창이 떠 있는 동안 뒤 화면이 눌리지 않습니다. 마우스로, 키보드로 다시 눌러 확인했습니다.",
+        shots: [{ image: "corebreaker/trial2-before.png", label: "전" }, { image: "corebreaker/trial2-after.png", label: "후" }] },
+      { title: "탈출 연출의 앞뒤를 맞추다",
+        problem: "차량이 멈춘 뒤 탈출하는 빛 덩어리가 땅을 뚫고 지나갔고, 차체는 그냥 사라졌습니다.",
+        solution: "\"파 놓은 굴을 따라 나가야 한다\", \"조종칸이 나가면 차체만 남아야 한다\"고 짚었습니다. AI가 빈 칸만 밟는 가장 짧은 길을 찾게 고쳤고, 그림 담당 AI에게 조종칸 캡슐과 빈 차체 그림을 따로 받았습니다.",
+        result: "캡슐이 굴을 따라 행성 밖으로 나가고, 빈 차체가 그 자리에 남습니다.",
+        // 땅을 뚫고 나가는 순간의 갈무리는 없어 '전' 그림은 싣지 않는다.
+        shots: [{ image: "corebreaker/trial3-after.png", label: "후" }] }
+    ],
+    features: [
     { image: "corebreaker/feat-dig.gif", title: "채굴", text: "드릴이 땅에 닿으면 저절로 팝니다. 부서지면 앞으로 밀려 나가고, 막히면 튕겨 나옵니다." },
     { image: "corebreaker/feat-levelup.gif", title: "레벨 업 카드", text: "레벨이 오를 때마다 카드 석 장 중 하나를 고릅니다. 카드는 13종, 등급은 네 단계입니다." },
-    { image: "corebreaker/feat-overheat.gif", title: "과열과 사출", text: "내구도가 0이 되면 과열됩니다. 모듈만 사출해 결과로 가거나, 하루 한 번 차량 전체를 사출해 같은 행성에서 바로 다시 시작합니다." },
-    { image: "corebreaker/feat-tech.gif", title: "기술 강화", text: "공격 · 방어 · 특수로 나뉜 기술 판에서 칸을 누르면 수치의 변화와 필요한 자원이 한 창에 나옵니다." },
-    { image: "corebreaker/feat-storage.gif", title: "창고", text: "자원마다 캐는 곳이 적혀 있고, 차량 줄을 펼치면 고유 기능과 능력치가 보입니다." }
+    { image: "corebreaker/feat-overheat.gif", title: "차량이 멈추면: 탈출", text: "차량 체력이 0이 되면 과열로 멈춥니다. 자원을 챙겨 탈출해 결과를 보거나, 하루 한 번 그 자리에서 바로 재도전합니다." },
+    { image: "corebreaker/feat-tech.gif", title: "강화", text: "공격 · 방어 · 특수로 나뉜 강화 화면에서 칸을 누르면, 얼마나 세지는지와 필요한 자원, 그 자원을 캐는 곳이 한 창에 나옵니다." },
+    { image: "corebreaker/feat-storage.gif", title: "창고", text: "자원마다 캐는 곳이 적혀 있고, 차량을 누르면 그 차량만의 기능과 능력치가 펼쳐집니다." }
   ] },
   // slides의 첫 항목은 표지, 이후는 목차별 대표 이미지, pdf는 최종 PDF 경로입니다.
   documents: [

@@ -321,4 +321,14 @@ document.querySelector(".remote").addEventListener("click", event => {
 (function(){const g=p.madeGame,play=byId("game-play"),feats=byId("game-feats");if(!g||!play)return;
 if(g.playUrl){const a=link(play,"웹에서 플레이하기",g.playUrl);a.className="button";a.target="_blank";a.rel="noopener"}
 else add(play,"span","플레이 링크 준비 중").className="pending";
+const fill=(id,t)=>{const e=byId(id);if(!e)return;if(t)e.textContent=t;else e.hidden=true};
+fill("game-genre",g.genre);fill("game-summary",g.summary);fill("game-method",g.method);fill("game-loop-text",g.loopText);
+fill("game-roles-title",g.rolesTitle);fill("game-roles-sub",g.rolesSub);fill("game-trials-title",g.trialsTitle);fill("game-trials-sub",g.trialsSub);
+const list=(id,items)=>{const e=byId(id);if(!e)return;if(!items||!items.length){e.hidden=true;return}for(const t of items)add(e,"li",t)};
+list("game-info",g.info);list("game-loop",g.loop);list("game-stats",g.stats);list("game-rules",g.rules);
+const roles=byId("game-roles");if(roles)for(const r of g.roles||[]){const card=add(roles,"div","");card.className="game-role"+(r.mine?" is-mine":"");add(card,"span",r.who).className="game-role-who";add(card,"h4",r.title);add(card,"p",r.text)}
+const trials=byId("game-trials");if(trials)(g.trials||[]).forEach((t,i)=>{const box=add(trials,"div","");box.className="game-trial";
+const head=add(box,"h4","");add(head,"span",String(i+1)).className="game-trial-no";add(head,"span",t.title);
+const dl=add(box,"dl","");for(const [k,v] of [["문제",t.problem],["푼 방법",t.solution],["전후 결과",t.result]]){const cell=add(dl,"div","");add(cell,"dt",k);add(cell,"dd",v)}
+if(t.shots&&t.shots.length){const shots=add(box,"div","");shots.className="game-trial-shots";for(const s of t.shots){const fig=add(shots,"figure","");const a=add(fig,"a","");a.href=s.image;a.target="_blank";a.rel="noopener";const img=add(a,"img","");img.src=s.image;img.alt=t.title+" "+s.label+" 화면";img.loading="lazy";add(fig,"figcaption",s.label)}}});
 for(const f of g.features){const fig=add(feats,"figure","");const img=add(fig,"img","");img.src=f.image;img.alt=f.title+" 장면";img.loading="lazy";const cap=add(fig,"figcaption","");add(cap,"b",f.title);add(cap,"span",f.text)}})();
